@@ -35,3 +35,18 @@ section > button {
 .hidden {
   display: none;
 }
+
+.answersEl {
+  display: flex;
+  gap: 20px;
+}
+
+.answersEl > button {
+width: 65.92px;
+height: 20.65px;
+background-color: #F5F7FB;
+
+border: 0.8px solid #4D5B9E;
+border-radius: 8px;
+
+}

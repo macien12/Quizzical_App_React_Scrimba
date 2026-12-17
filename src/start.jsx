@@ -1,10 +1,10 @@
-export default function Start() {
+export default function Start(props) {
   return (
     
       <section>
         <h1>Quizzical</h1>
         <p>Some description if needed</p>
-        <button>Start quiz</button>
+        <button onClick={props.functionStart}>Start quiz</button>
       </section>
   )
 }

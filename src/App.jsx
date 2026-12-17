@@ -2,6 +2,7 @@ import React from 'react'
 import Start from "./start.jsx"
 import Questions from "./questions.jsx"
 
+
 function App() {
 
 
@@ -17,15 +18,17 @@ function App() {
   .then(data => setquestions(data.results))
   }, [])
 
-  console.log(questions)
+
+  function quizState() {
+    setQuizStarted (prev => !prev)
+  }
   
 
-  return (
-    <>
-      <Start />
-      <Questions />
-    </>
-  )
+    return (
+    quizStarted
+        ? <Questions />
+        : <Start functionStart={quizState} />
+)
 }
 
 export default App
