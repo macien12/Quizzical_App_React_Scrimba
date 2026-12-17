@@ -1,13 +1,13 @@
+import Start from "./start.jsx"
+import Questions from "./questions.jsx"
+
 function App() {
 
 
   return (
     <>
-      <section>
-        <h1>Quizzical</h1>
-        <p>Some description if needed</p>
-        <button>Start quiz</button>
-      </section>
+      <Start />
+      <Questions />
     </>
   )
 }
