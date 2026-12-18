@@ -13,8 +13,8 @@ export default function Questions({questions}) {
       </section>
         )
     })
-
     return questionElement
+    
 }
 
 
