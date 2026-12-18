@@ -1,9 +1,23 @@
-export default function Questions({questions, selectAnswer}) {
+export default function Questions({questions, selectAnswer, checkAnswers}) {
+
+    
     const questionElement = questions.map((question, index) => {
+
     const answers = [...question.incorrect_answers, question.correct_answer]
-    const answerBtn = answers.map((answer) => (
-      <button key={answer} onClick={() => selectAnswer(question.id, answer)}>{answer}</button>
-    ))
+
+const answerBtn = answers.map(answer => {
+    const isSelected = question.selectedAnswer === answer
+
+    return (
+        <button
+            key={answer}
+            className={isSelected ? "selected" : ""}
+            onClick={() => selectAnswer(question.id, answer)}
+        >
+            {answer}
+        </button>
+    )
+})
         return (
       <section key={question.id}className="questionsEl">
         <p>{question.question}</p>
@@ -13,7 +27,12 @@ export default function Questions({questions, selectAnswer}) {
       </section>
         )
     })
-    return questionElement
+    return (
+    <main className="quizEl">
+        {questionElement}
+        <button className="checkAnswers" onClick={checkAnswers}>Check answers</button>
+    </main>
+)
     
 }
 

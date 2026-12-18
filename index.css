@@ -22,7 +22,7 @@ section > h1 {
   margin: 0;
 }
 
-section > button {
+.buttonEl {
   background-color: #4D5B9E;
   width: 200px;
   height: 50px;
@@ -37,16 +37,53 @@ section > button {
 }
 
 .answersEl {
-  display: flex;
-  gap: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
 }
 
 .answersEl > button {
-width: 65.92px;
-height: 20.65px;
-background-color: #F5F7FB;
+    min-width: 66px;
+    min-height: 21px;
+    padding: 5px 12px;
+    background-color: #F5F7FB;
+    border: 0.8px solid #4D5B9E;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-border: 0.8px solid #4D5B9E;
-border-radius: 8px;
+button {
+  cursor: pointer;
+}
 
+.quizEl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.questionsEl {
+    min-height: auto;
+    width: 100%;
+    padding: 15px 0;
+    border-bottom: 1px solid #DBDEF0;
+}
+
+.checkAnswers {
+    margin-top: 20px;
+    background-color: #4D5B9E;
+    color: #F5F7FB;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    cursor: pointer;
+}
+
+.answersEl > button.selected {
+  background-color: #D6DBF5;
+  border-color: transparent;
 }

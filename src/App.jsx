@@ -13,8 +13,7 @@ function App() {
   const [questions, setquestions] = React.useState([])
 
 
-  // Derived values
-  // const isCorrect = question.selectedAnswer === question.correct_answer
+  
 
 
   React.useEffect(function() {
@@ -43,12 +42,23 @@ function App() {
        {...item, selectedAnswer: answer} : item
     ))
   }
+
+  function checkAnswers() {
+    const score = questions.filter(question => 
+      question.selectedAnswer === question.correct_answer
+    ).length
+    
+  }
   
 
 
     return (
     quizStarted
-        ? <Questions questions={questions} selectAnswer={selectAnswer}/>
+        ? <Questions 
+        questions={questions} 
+        selectAnswer={selectAnswer}
+        checkAnswers = {checkAnswers}
+        />
         : <Start functionStart={quizState} />
 )
 }
