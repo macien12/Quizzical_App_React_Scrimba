@@ -2,6 +2,7 @@ import React from 'react'
 import Start from "./start.jsx"
 import Questions from "./questions.jsx"
 import { decode } from "he"
+import { clsx } from "clsx"
 
 
 function App() {
@@ -11,7 +12,7 @@ function App() {
   // State Values
   const [quizStarted, setQuizStarted] = React.useState(false)
   const [questions, setquestions] = React.useState([])
-
+  const [quizFinished, setQuizFinished] = React.useState(false)
 
   
 
@@ -47,6 +48,7 @@ function App() {
     const score = questions.filter(question => 
       question.selectedAnswer === question.correct_answer
     ).length
+    setQuizFinished(true)
     
   }
   
@@ -58,6 +60,7 @@ function App() {
         questions={questions} 
         selectAnswer={selectAnswer}
         checkAnswers = {checkAnswers}
+        quizFinished ={quizFinished}
         />
         : <Start functionStart={quizState} />
 )

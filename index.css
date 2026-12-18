@@ -87,3 +87,38 @@ button {
   background-color: #D6DBF5;
   border-color: transparent;
 }
+
+/* Selected answer before checking */
+.answersEl > button.selected {
+    background-color: #D6DBF5;
+    border-color: transparent;
+}
+
+/* Correct answer */
+.answersEl > button.correct {
+    background-color: #94D7A2;
+    border-color: transparent;
+}
+
+/* Selected incorrect answer */
+.answersEl > button.wrong {
+    background-color: #F8BCBC;
+    border-color: transparent;
+    opacity: 0.6;
+}
+
+/* Remaining answers after checking */
+.answersEl > button.unselected {
+    opacity: 0.5;
+}
+
+.answersEl > button:disabled {
+    color: #293264;
+    cursor: default;
+}
+
+.answersEl > button.correct {
+    background-color: #94D7A2;
+    border-color: transparent;
+    opacity: 1;
+}
