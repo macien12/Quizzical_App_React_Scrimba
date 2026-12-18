@@ -1,6 +1,6 @@
 import { clsx } from "clsx"
 
-export default function Questions({questions, selectAnswer, checkAnswers, quizFinished}) {
+export default function Questions({questions, selectAnswer, checkAnswers, quizFinished, score, startNewGame}) {
 
     const questionElement = questions.map((question, index) => {
 
@@ -41,7 +41,15 @@ const answerBtn = answers.map(answer => {
     return (
     <main className="quizEl">
         {questionElement}
-        <button className="checkAnswers" onClick={checkAnswers}>Check answers</button>
+        {quizFinished ? (
+          <div className="results">
+            <p>You scored {score}/{questions.length} correct answers</p>
+            <button className="checkAnswers" onClick={startNewGame}>Play again</button>
+          </div>
+        ) : (
+          <button className="checkAnswers" onClick={checkAnswers}>Check answers</button>
+        )}
+        
     </main>
 )
     

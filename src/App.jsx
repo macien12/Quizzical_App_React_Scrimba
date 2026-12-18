@@ -15,7 +15,9 @@ function App() {
   const [quizFinished, setQuizFinished] = React.useState(false)
 
   
-
+  const score = questions.filter(question => 
+    question.selectedAnswer === question.correct_answer
+  ).length
 
   React.useEffect(function() {
   fetch('https://opentdb.com/api.php?amount=5&type=multiple')
@@ -45,11 +47,14 @@ function App() {
   }
 
   function checkAnswers() {
-    const score = questions.filter(question => 
-      question.selectedAnswer === question.correct_answer
-    ).length
     setQuizFinished(true)
-    
+  }
+
+  function startNewGame() {
+    setQuizFinished(false)
+    setquestions([])
+    setQuizStarted(true)
+
   }
   
 
@@ -57,10 +62,12 @@ function App() {
     return (
     quizStarted
         ? <Questions 
-        questions={questions} 
-        selectAnswer={selectAnswer}
+        questions= {questions} 
+        selectAnswer= {selectAnswer}
         checkAnswers = {checkAnswers}
-        quizFinished ={quizFinished}
+        quizFinished = {quizFinished}
+        score = {score}
+        startNewGame = {startNewGame}
         />
         : <Start functionStart={quizState} />
 )
