@@ -8,9 +8,14 @@ function App() {
 
 
 
-
+  // State Values
   const [quizStarted, setQuizStarted] = React.useState(false)
   const [questions, setquestions] = React.useState([])
+
+
+  // Derived values
+  // const isCorrect = question.selectedAnswer === question.correct_answer
+
 
   React.useEffect(function() {
   fetch('https://opentdb.com/api.php?amount=5&type=multiple')
@@ -31,11 +36,19 @@ function App() {
   function quizState() {
     setQuizStarted (prev => !prev)
   }
+
+  function selectAnswer(id, answer) {
+    setquestions(prevQuestions => prevQuestions.map(item => 
+      item.id === id ?
+       {...item, selectedAnswer: answer} : item
+    ))
+  }
   
+
 
     return (
     quizStarted
-        ? <Questions questions={questions}/>
+        ? <Questions questions={questions} selectAnswer={selectAnswer}/>
         : <Start functionStart={quizState} />
 )
 }
