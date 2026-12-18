@@ -15,7 +15,13 @@ function App() {
         console.log("Effect ran")
   fetch('https://opentdb.com/api.php?amount=5&type=multiple')
   .then(res => res.json())
-  .then(data => setquestions(data.results))
+  .then(data => setquestions(
+    data.results.map(question => ({
+        ...question,
+        id: crypto.randomUUID(),
+        selectedAnswer: null
+    }))
+))
   }, [])
 
 
