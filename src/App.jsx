@@ -26,7 +26,7 @@ function App() {
 
     return (
     quizStarted
-        ? <Questions />
+        ? <Questions questions={questions}/>
         : <Start functionStart={quizState} />
 )
 }

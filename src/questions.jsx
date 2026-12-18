@@ -1,13 +1,21 @@
-export default function Questions() {
-  return (
+export default function Questions({questions}) {
+    const questionElement = questions.map((question, index) => {
+    const answers = [...question.incorrect_answers, question.correct_answers]
+    const answerBtn = answers.map((answer) => (
+      <button key={answer}>{answer}</button>
+    ))
+        return (
       <section className="questionsEl">
-        <p>How would one say goodbye in Spanish?</p>
+        <p key={index}>{question.question}</p>
         <div className="answersEl">
-        <button>Adiós</button>
-        <button>Hola</button>
-        <button>Au Revoir</button>
-        <button>Salir</button>
+        <button>{answerBtn}</button>
+        <button>{answerBtn}</button>
+        <button>{answerBtn}</button>
+        <button>{answerBtn}</button>
         </div>
       </section>
-  )
+        )
+    })
 }
+
+
