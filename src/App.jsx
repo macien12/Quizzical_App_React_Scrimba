@@ -34,6 +34,8 @@ function App() {
 ))
   }, [])
 
+  
+
 
   function quizState() {
     setQuizStarted (prev => !prev)
@@ -50,12 +52,9 @@ function App() {
     setQuizFinished(true)
   }
 
-  function startNewGame() {
+  async function startNewGame() {
     setQuizFinished(false)
-    setquestions([])
-    setQuizStarted(true)
-
-  }
+}
   
 
 
