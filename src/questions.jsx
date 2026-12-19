@@ -22,8 +22,7 @@ const answerBtn = answers.map(answer => {
             key={answer}
             className={className}
             onClick={() => selectAnswer(question.id, answer)}
-            disabled={quizFinished}
-            
+            disabled={quizFinished} 
         >
             {answer}
         </button>

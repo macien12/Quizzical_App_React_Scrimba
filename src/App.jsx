@@ -10,7 +10,7 @@ function App() {
   const [questions, setquestions] = React.useState([])
   const [quizFinished, setQuizFinished] = React.useState(false)
 
-  
+  // Deprived Values
   const score = questions.filter(question => 
     question.selectedAnswer === question.correct_answer
   ).length
